@@ -41,7 +41,7 @@
     }
     .eyebrow { color: var(--red); }
     .eyebrow a { text-decoration-color: #aa7280; }
-    h1 { font-size: clamp(2.7rem, 7vw, 5.15rem); letter-spacing: -.05em; margin: 8px 0 12px; }
+    h1 { font-size: clamp(2.7rem, 7vw, 4.3rem); letter-spacing: -.05em; margin: 8px 0 12px; }
     .brief { color: var(--muted); max-width: 68ch; }
     .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
     .pick {
@@ -326,6 +326,7 @@
       const more = card.querySelector(".more");
       more.setAttribute("aria-expanded", String(expanded));
       more.textContent = expanded ? "Close details" : "Details";
+      more.setAttribute("aria-label", `${more.textContent} for ${card.querySelector("h3").textContent}`);
       if (!expanded) card.scrollIntoView({ block: "nearest" });
     }
 
